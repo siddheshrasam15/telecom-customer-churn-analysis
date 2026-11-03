@@ -1,0 +1,40 @@
+Query 1:
+
+SELECT COUNT(*) AS total_customers
+FROM Churn;
+
+Query 2: How many customers churned?
+
+SELECT COUNT(*) AS churned_customers
+FROM Churn
+WHERE Churn = 'Yes';
+
+Query 3: Churn rate
+
+SELECT ROUND(
+    100.0 * SUM(CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END) / COUNT(*),
+    2
+) AS churn_rate_pct
+FROM Churn;
+
+
+Query 4: Churn by contract type
+
+SELECT Contract,
+       COUNT(*) AS total_customers,
+       SUM(CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END) AS churned,
+       ROUND(100.0 * SUM(CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END) / COUNT(*), 2) AS churn_rate_pct
+FROM Churn
+GROUP BY Contract
+ORDER BY churn_rate_pct DESC;
+
+
+Query 5: The high-risk group
+
+SELECT COUNT(*) AS group_customers,
+       SUM(CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END) AS group_churned,
+       ROUND(100.0 * SUM(CASE WHEN Churn = 'Yes' THEN 1 ELSE 0 END) / COUNT(*), 2) AS churn_rate_pct
+FROM Churn
+WHERE Contract = 'Month-to-month'
+  AND CAST(tenure AS INTEGER) <= 12;
+
