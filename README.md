@@ -1,7 +1,7 @@
 ## Telecom Customer Churn Analysis
 
 ## Business Problem
-Why are telecom customers leaving, and which customers should the company focus on first?
+Which telecom customers are most likely to be associated with churn, and which group should the company focus on first?
 
 ## Data
 [Telco Customer Churn (Kaggle, blastchar)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn): 7,043 customers.
