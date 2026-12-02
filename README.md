@@ -1,4 +1,4 @@
-# Telecom Customer Churn Analysis
+## Telecom Customer Churn Analysis
 
 ## Business Problem
 Why are telecom customers leaving, and which customers should the company focus on first?
