@@ -23,4 +23,6 @@ Test a one-year upgrade offer on new month-to-month customers. Compare their chu
 These results show associations, not proof of cause. The cost of an offer has not been analysed.
 
 ## Tools
-Google Sheets. Next: SQL and Power BI.
+- Google Sheets: data cleaning and initial analysis ([workbook](telecom_churn_analysis.xlsx))
+- SQL (SQLite): checked key results with queries ([SQL file](churn_analysis.sql))
+- Next: Power BI dashboard
